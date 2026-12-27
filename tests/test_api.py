@@ -11,6 +11,8 @@ EXPECTED_FIELDS = {
     "municipality",
     "locality",
     "address",
+    "olympiad_city_id",
+    "olympiad_city",
 }
 
 

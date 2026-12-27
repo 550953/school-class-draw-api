@@ -29,6 +29,9 @@ class DrawItem(BaseModel):
     municipality: str | None = None
     locality: str
     address: str
+    # Новые поля для формы 1 (город из списка 1100)
+    olympiad_city_id: int | None = None
+    olympiad_city: str | None = None
 
 
 @asynccontextmanager
@@ -116,6 +119,8 @@ def draw(
             municipality=row[8],
             locality=row[9],
             address=row[10],
+            olympiad_city_id=row[11] if len(row) > 11 else None,
+            olympiad_city=row[12] if len(row) > 12 else None,
         )
         for row in rows
     ]
